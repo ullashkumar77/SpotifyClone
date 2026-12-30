@@ -1,0 +1,191 @@
+.search-view {
+  padding: 80px 24px 36px;
+}
+
+.search-heading {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.browse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 18px;
+}
+
+.browse-tile {
+  position: relative;
+  height: 175px;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: left;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.browse-tile:hover {
+  transform: scale(1.02);
+  filter: brightness(1.08);
+}
+
+.browse-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  z-index: 2;
+}
+
+.browse-accent-card {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  right: -14px;
+  bottom: -10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.26);
+  transform: rotate(24deg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.search-results-top {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.top-result-card {
+  position: relative;
+  background-color: var(--bg-card);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.top-result-card:hover {
+  background-color: var(--bg-card-hover);
+}
+
+.top-result-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.top-result-card h3 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.top-result-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.pill-tag {
+  background-color: rgba(0, 0, 0, 0.4);
+  color: var(--text-primary);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.top-result-fab {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+
+.top-result-card:hover .top-result-fab {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.search-song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.search-song-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.search-song-row:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.search-song-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+}
+
+.search-song-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-song-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.search-song-row.active .search-song-title {
+  color: var(--spotify-green);
+}
+
+.search-song-artist {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.row-like-btn {
+  color: var(--text-secondary);
+  padding: 4px;
+}
+
+.row-like-btn:hover {
+  color: var(--text-primary);
+}
+
+.search-song-dur {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  width: 40px;
+  text-align: right;
+}
+
+.empty-search {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-search p {
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+@media (max-width: 820px) {
+  .search-results-top {
+    grid-template-columns: 1fr;
+  }
+}

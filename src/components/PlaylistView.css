@@ -1,0 +1,228 @@
+.playlist-hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 84px 24px 24px;
+}
+
+.playlist-hero-cover {
+  width: 215px;
+  height: 215px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
+}
+
+.playlist-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.playlist-type {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.playlist-title {
+  font-size: clamp(2rem, 4.5vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.playlist-desc {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.playlist-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+.playlist-stats .muted {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.playlist-body {
+  padding: 24px;
+  min-height: 400px;
+}
+
+.playlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.hero-play-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--spotify-green);
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.hero-play-btn:hover {
+  transform: scale(1.06);
+  background-color: var(--spotify-green-hover);
+}
+
+.track-table-head,
+.track-row {
+  display: grid;
+  grid-template-columns: 36px 4fr 2.5fr 40px 56px;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+}
+
+.track-table-head {
+  height: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+.track-row {
+  height: 56px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.12s ease;
+}
+
+.track-row:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.track-index-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.row-play-trigger {
+  display: none;
+  color: var(--text-primary);
+}
+
+.track-row:hover .default-num {
+  display: none;
+}
+
+.track-row:hover .row-play-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-title-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.track-row-cover {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.track-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.track-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-row.current .track-name {
+  color: var(--spotify-green);
+}
+
+.track-artist,
+.track-album,
+.track-duration {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-like-btn {
+  opacity: 0;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: center;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.track-row:hover .track-like-btn,
+.track-like-btn.liked {
+  opacity: 1;
+}
+
+.track-like-btn:hover {
+  transform: scale(1.12);
+}
+
+.col-time {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.empty-playlist {
+  padding: 40px 16px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  .playlist-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .playlist-hero-cover {
+    width: 160px;
+    height: 160px;
+  }
+
+  .track-table-head,
+  .track-row {
+    grid-template-columns: 32px 1fr 36px 48px;
+  }
+
+  .col-album {
+    display: none;
+  }
+}
